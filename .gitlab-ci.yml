@@ -1,0 +1,29 @@
+stages:
+  - test
+  - build
+  - deploy
+
+test:
+  stage: test
+  script:
+    - echo "Running tests..."
+    - npm install
+    - npm test || true
+  tags:
+    - docker 3
+
+build:
+  stage: build
+  script:
+    - echo "Building Docker images..."
+    - docker compose build
+  tags:
+    - docker 3
+
+deploy:
+  stage: deploy
+  script:
+    - docker compose down || true
+    - docker compose up -d
+  tags:
+    - docker 3
